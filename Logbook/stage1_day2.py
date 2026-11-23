@@ -33,7 +33,11 @@ def psi_n(n):
     """Return the (unnormalised-is-fine) n-th SHO eigenfunction H_n(x) e^{-x^2/2}."""
     c = np.zeros(n + 1); c[n] = 1.0
     norm = 1.0 / sqrt(2**n * factorial(n) * sqrt(pi))
-    return lambda x: norm * hermval(x, c) * np.exp(-x**2 / 2)
+
+    def psi(n):
+        return norm * hermval(x, c) * np.exp(-x**2 / 2)
+
+    return psi
 
 
 #3. Local energy
