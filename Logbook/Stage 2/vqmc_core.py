@@ -8,6 +8,14 @@ A "configuration" is one row of an array R with shape (n_walkers, d):
 
 Units: Hartree atomic units (hbar = m_e = e = 4*pi*eps0 = 1),
 so lengths are in Bohr radii and energies in Hartree.
+
+Sections
+  1. finite-difference Laplacian            (Thu 3 Dec)
+  2. Metropolis sampler                     (Thu 3 Dec)
+  3. hydrogen physics                       (Thu 3 Dec, + dlogpsi_H on Fri)
+  4. analytic distributions for validation  (Thu 3 Dec)
+  5. error bars: blocking                   (Fri 4 Dec)
+  6. one VMC measurement: <H>, Var, gradient (Fri 4 Dec)
 """
 
 import numpy as np
@@ -136,11 +144,20 @@ def lap_over_psi_H_exact(R, alpha):
 def local_energy_H(R, alpha, h=1e-3, order=4):
     """
     Local energy E_L = -(1/2) (lap psi)/psi - 1/r, with the Laplacian done numerically.
-    (Used on Friday.)  Exact answer for checking: -alpha^2/2 + (alpha - 1)/r.
+    Exact answer for checking: -alpha^2/2 + (alpha - 1)/r.
     """
     psi = lambda X: psi_H(X, alpha)
     kinetic = -0.5 * laplacian(psi, R, h, order) / psi(R)
     return kinetic - 1.0 / radius(R)
+
+
+def dlogpsi_H(R, alpha):
+    """
+    d(ln psi)/d(alpha) for each walker, as a column: shape (n_walkers, 1).
+    ln psi = -alpha r   =>   d ln psi / d alpha = -r.
+    (One column per variational parameter, so H2 will return 3 columns.)
+    """
+    return -radius(R)[:, None]
 
 
 # ---------------------------------------------------------------------------
