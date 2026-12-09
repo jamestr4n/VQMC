@@ -1,0 +1,57 @@
+--- Fit A: all points (13 points, d = 0.6-4.0) ---
+start guess  D=0.1419  a=1.0917  r0=1.4000;  Newton iterations: 7
+D  = 0.14609 +- 0.00011 Ha  (3.975 +- 0.003 eV)
+a  = 1.2019 +- 0.0008 1/bohr
+r0 = 1.4037 +- 0.0005 bohr
+V(r0) = 2E_single - D = -1.14609 Ha
+chi2 = 4142.4 for 10 dof  ->  chi2/dof = 414.24
+chi2/dof >> 1: the model doesn't fit, so errors x sqrt(chi2/dof) = 0.00223  0.01693  0.01115
+correlation matrix (D, a, r0):
+[[ 1.     0.33  -0.443]
+ [ 0.33   1.    -0.885]
+ [-0.443 -0.885  1.   ]]
+harmonic omega = 0.02144 Ha = 4706 cm^-1;  ZPE = 0.01072 Ha;  D0 = D - ZPE = 0.13537 Ha (3.684 eV)
+
+--- Fit B: near minimum (8 points, d = 1.0-2.0) ---
+start guess  D=0.1419  a=1.0917  r0=1.4000;  Newton iterations: 5
+D  = 0.14206 +- 0.00014 Ha  (3.866 +- 0.004 eV)
+a  = 1.1159 +- 0.0038 1/bohr
+r0 = 1.4073 +- 0.0012 bohr
+V(r0) = 2E_single - D = -1.14206 Ha
+chi2 = 6.5 for 5 dof  ->  chi2/dof = 1.30
+chi2/dof ~ 1: good fit, curvature errors can be trusted
+correlation matrix (D, a, r0):
+[[ 1.     0.628 -0.365]
+ [ 0.628  1.    -0.6  ]
+ [-0.365 -0.6    1.   ]]
+harmonic omega = 0.01963 Ha = 4309 cm^-1;  ZPE = 0.00982 Ha;  D0 = D - ZPE = 0.13225 Ha (3.599 eV)
+
+--- Fit C: d = 0.8-3.0 (11 points, d = 0.8-3.0) ---
+start guess  D=0.1419  a=1.0917  r0=1.4000;  Newton iterations: 6
+D  = 0.14295 +- 0.00012 Ha  (3.890 +- 0.003 eV)
+a  = 1.1448 +- 0.0012 1/bohr
+r0 = 1.4117 +- 0.0006 bohr
+V(r0) = 2E_single - D = -1.14295 Ha
+chi2 = 282.1 for 8 dof  ->  chi2/dof = 35.26
+chi2/dof >> 1: the model doesn't fit, so errors x sqrt(chi2/dof) = 0.00071  0.00734  0.00380
+correlation matrix (D, a, r0):
+[[ 1.     0.509 -0.403]
+ [ 0.509  1.    -0.698]
+ [-0.403 -0.698  1.   ]]
+harmonic omega = 0.02020 Ha = 4434 cm^-1;  ZPE = 0.01010 Ha;  D0 = D - ZPE = 0.13285 Ha (3.615 eV)
+
+--- Fit-range dependence (B - A) ---
+dD = -0.00403 Ha,  da = -0.0860,  dr0 = +0.0036 bohr
+(compare statistical errors of fit B: 0.00014, 0.0038, 0.0012)
+
+--- Bootstrap check, Fit A: all points (500 refits) ---
+curvature errors 2H^-1 : 0.00011  0.00083  0.00055
+bootstrap std          : 0.00011  0.00080  0.00054
+
+--- Bootstrap check, Fit B: near minimum (500 refits) ---
+curvature errors 2H^-1 : 0.00014  0.00380  0.00116
+bootstrap std          : 0.00014  0.00367  0.00115
+
+--- Reference values ---
+exact BO (Kolos-Wolniewicz): r_e = 1.401 bohr, E_min = -1.1745 Ha, D_e = 0.1745 Ha (4.75 eV)
+experiment: D0 = 4.478 eV = 0.1646 Ha, omega_e = 4401 cm^-1
